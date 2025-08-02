@@ -10,6 +10,7 @@ data class Task @OptIn(ExperimentalTime::class) private constructor(
     val number: Int,
     val title: String,
     val createdAt: Instant,
+    val completedAt: Instant?,
 ) {
 
     companion object {
@@ -19,14 +20,15 @@ data class Task @OptIn(ExperimentalTime::class) private constructor(
             userId: UserId,
             title: String,
             number: Int,
-            createdAt: Instant
+            createdAt: Instant,
+            completedAt: Instant? = null
         ): Task {
             val canonicalTitle = title.trim().lowercase()
 
             require(number >= 0) { "Task number must be non-negative" }
             require(title.isNotBlank()) { "Task title cannot be blank" }
 
-            return Task(id, userId, number, canonicalTitle, createdAt)
+            return Task(id, userId, number, canonicalTitle, createdAt, completedAt)
         }
     }
 }
