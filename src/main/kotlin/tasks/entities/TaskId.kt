@@ -1,4 +1,4 @@
-package com.github.braiso_22.giorno.entities
+package com.github.braiso_22.giorno.tasks.entities
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 

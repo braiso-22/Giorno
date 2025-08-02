@@ -1,10 +1,10 @@
-package com.github.braiso_22.giorno.usecases
+package com.github.braiso_22.giorno.tasks.usecases
 
-import com.github.braiso_22.giorno.entities.Task
-import com.github.braiso_22.giorno.entities.TaskId
-import com.github.braiso_22.giorno.errors.TaskAlreadyExistsException
-import com.github.braiso_22.giorno.mappers.toAddResponse
-import com.github.braiso_22.giorno.repositories.TaskRepository
+import com.github.braiso_22.giorno.tasks.entities.Task
+import com.github.braiso_22.giorno.tasks.entities.TaskId
+import com.github.braiso_22.giorno.tasks.errors.TaskAlreadyExistsException
+import com.github.braiso_22.giorno.tasks.mappers.toAddResponse
+import com.github.braiso_22.giorno.tasks.repositories.TaskRepository
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 

@@ -1,9 +1,9 @@
-import com.github.braiso_22.giorno.entities.Task
-import com.github.braiso_22.giorno.entities.TaskId
-import com.github.braiso_22.giorno.errors.TaskAlreadyExistsException
-import com.github.braiso_22.giorno.repositories.InMemoryTaskRepository
-import com.github.braiso_22.giorno.usecases.AddTask
-import com.github.braiso_22.giorno.usecases.AddTaskCommand
+import com.github.braiso_22.giorno.tasks.entities.Task
+import com.github.braiso_22.giorno.tasks.entities.TaskId
+import com.github.braiso_22.giorno.tasks.errors.TaskAlreadyExistsException
+import com.github.braiso_22.giorno.tasks.repositories.InMemoryTaskRepository
+import com.github.braiso_22.giorno.tasks.usecases.AddTask
+import com.github.braiso_22.giorno.tasks.usecases.AddTaskCommand
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull

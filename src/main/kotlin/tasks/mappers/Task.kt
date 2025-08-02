@@ -1,7 +1,7 @@
-package com.github.braiso_22.giorno.mappers
+package com.github.braiso_22.giorno.tasks.mappers
 
-import com.github.braiso_22.giorno.entities.Task
-import com.github.braiso_22.giorno.usecases.AddTaskResponse
+import com.github.braiso_22.giorno.tasks.entities.Task
+import com.github.braiso_22.giorno.tasks.usecases.AddTaskResponse
 import kotlin.time.ExperimentalTime
 
 @OptIn(ExperimentalTime::class)

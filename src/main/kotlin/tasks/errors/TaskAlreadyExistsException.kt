@@ -1,4 +1,4 @@
-package com.github.braiso_22.giorno.errors
+package com.github.braiso_22.giorno.tasks.errors
 
 class TaskAlreadyExistsException(
     title: String,
