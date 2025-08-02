@@ -1,17 +1,15 @@
-import com.braiso_22.entities.Task
-import com.braiso_22.entities.TaskId
-import com.braiso_22.errors.TaskAlreadyExistsException
-import com.braiso_22.repositories.InMemoryTaskRepository
-import com.braiso_22.usecases.AddTask
-import com.braiso_22.usecases.AddTaskCommand
+import com.github.braiso_22.giorno.entities.Task
+import com.github.braiso_22.giorno.entities.TaskId
+import com.github.braiso_22.giorno.errors.TaskAlreadyExistsException
+import com.github.braiso_22.giorno.repositories.InMemoryTaskRepository
+import com.github.braiso_22.giorno.usecases.AddTask
+import com.github.braiso_22.giorno.usecases.AddTaskCommand
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertDoesNotThrow
 import org.junit.jupiter.api.assertThrows
-import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
@@ -50,7 +48,7 @@ class TestAddTask {
     @Test
     fun `when task has bad number it throws`() {
         val exception = assertThrows<IllegalArgumentException> {
-             Task.create(
+            Task.create(
                 number = -1,
                 title = "test the task",
                 createdAt = fixedClock.now()
@@ -86,7 +84,7 @@ class TestAddTask {
     @Test
     fun `invoke should throw when a task with the same title and number already exists`() = runTest {
         // Arrange
-        val existingTask =  Task.create(
+        val existingTask = Task.create(
             id = TaskId.generate(),
             title = "Existing Task",
             number = 101,

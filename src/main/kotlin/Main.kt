@@ -1,5 +1,5 @@
-package com.braiso_22
+package com.github.braiso_22.giorno
 
-fun main() {
+internal fun main() {
 
 }

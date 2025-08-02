@@ -1,8 +1,9 @@
-package com.braiso_22.entities
+package com.github.braiso_22.giorno.entities
 
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
+@ConsistentCopyVisibility
 data class Task @OptIn(ExperimentalTime::class) private constructor(
     val id: TaskId,
     val number: Int,

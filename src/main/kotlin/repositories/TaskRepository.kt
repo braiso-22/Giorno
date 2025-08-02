@@ -1,7 +1,7 @@
-package com.braiso_22.repositories
+package com.github.braiso_22.giorno.repositories
 
-import com.braiso_22.entities.Task
-import com.braiso_22.entities.TaskId
+import com.github.braiso_22.giorno.entities.Task
+import com.github.braiso_22.giorno.entities.TaskId
 
 interface TaskRepository {
     suspend fun addTask(task: Task): Task
