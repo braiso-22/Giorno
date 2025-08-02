@@ -1,5 +1,6 @@
 import com.github.braiso_22.giorno.tasks.entities.Task
 import com.github.braiso_22.giorno.tasks.entities.TaskId
+import com.github.braiso_22.giorno.tasks.entities.UserId
 import com.github.braiso_22.giorno.tasks.errors.TaskAlreadyExistsException
 import com.github.braiso_22.giorno.tasks.repositories.InMemoryTaskRepository
 import com.github.braiso_22.giorno.tasks.usecases.AddTask
@@ -36,6 +37,7 @@ class TestAddTask {
     fun `when task has no title it throws`() {
         val exception = assertThrows<IllegalArgumentException> {
             Task.create(
+                userId = UserId.generate(),
                 number = 10,
                 title = "",
                 createdAt = fixedClock.now()
@@ -49,6 +51,7 @@ class TestAddTask {
     fun `when task has bad number it throws`() {
         val exception = assertThrows<IllegalArgumentException> {
             Task.create(
+                userId = UserId.generate(),
                 number = -1,
                 title = "test the task",
                 createdAt = fixedClock.now()
@@ -63,6 +66,7 @@ class TestAddTask {
         val command = AddTaskCommand(
             title = "A brand new task",
             number = 42,
+            userId = UserId.generate().toString()
         )
 
         // Act
@@ -84,8 +88,9 @@ class TestAddTask {
     @Test
     fun `invoke should throw when a task with the same title and number already exists`() = runTest {
         // Arrange
+        val userId = UserId.generate()
         val existingTask = Task.create(
-            id = TaskId.generate(),
+            userId = userId,
             title = "Existing Task",
             number = 101,
             createdAt = fixedClock.now()
@@ -93,6 +98,7 @@ class TestAddTask {
         taskRepository.addTask(existingTask)
 
         val commandWithConflict = AddTaskCommand(
+            userId = userId.toString(),
             title = "Existing Task",
             number = 101
         )
@@ -109,17 +115,31 @@ class TestAddTask {
     @Test
     fun `invoke should consider tasks with different casing as same tasks`() = runTest {
         // Arrange
-        val command1 = AddTaskCommand(title = "Case Test", number = 1)
+
+        val userId = UserId.generate().toString()
+
+        val command1 = AddTaskCommand(userId = userId, title = "Case Test", number = 1)
         addTaskUseCase(command1)
 
-        val command2 = AddTaskCommand(title = "case test", number = 1)
+        val command2 = AddTaskCommand(userId = userId, title = "case test", number = 1)
 
-        // Act & Assert
-        // Verificamos que NO lanza una excepción, demostrando que son considerados diferentes.
         assertThrows<TaskAlreadyExistsException> {
             addTaskUseCase(command2)
         }
 
         assertEquals(1, taskRepository.getAllTasks().size)
+    }
+
+    @Test
+    fun `when different users and same name and number add should consider tasks different`() = runTest {
+        // Arrange
+
+        val command1 = AddTaskCommand(userId = UserId.generate().toString(), title = "Case Test", number = 1)
+        addTaskUseCase(command1)
+
+        val command2 = AddTaskCommand(userId = UserId.generate().toString(), title = "case test", number = 1)
+        addTaskUseCase(command2)
+
+        assertEquals(2, taskRepository.getAllTasks().size)
     }
 }

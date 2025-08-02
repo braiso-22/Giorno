@@ -2,6 +2,7 @@ package com.github.braiso_22.giorno.tasks.usecases
 
 import com.github.braiso_22.giorno.tasks.entities.Task
 import com.github.braiso_22.giorno.tasks.entities.TaskId
+import com.github.braiso_22.giorno.tasks.entities.UserId
 import com.github.braiso_22.giorno.tasks.errors.TaskAlreadyExistsException
 import com.github.braiso_22.giorno.tasks.mappers.toAddResponse
 import com.github.braiso_22.giorno.tasks.repositories.TaskRepository
@@ -27,15 +28,20 @@ internal class AddTaskUseCase @OptIn(ExperimentalTime::class) constructor(
     @OptIn(ExperimentalTime::class)
     override suspend fun invoke(command: AddTaskCommand): AddTaskResponse {
         val lowerCasedTitle = command.title.trim().lowercase()
-        val existingTask = taskRepository.findByTitleAndNumber(lowerCasedTitle, command.number)
-
+        val existingTask = taskRepository.findByTitleAndNumber(
+            lowerCasedTitle,
+            command.number,
+            UserId.fromString(command.userId)
+        )
 
         if (existingTask != null) {
             throw TaskAlreadyExistsException(lowerCasedTitle, command.number)
         }
 
+        val taskId = TaskId.generate()
         val newTask = Task.create(
-            id = TaskId.generate(),
+            id = taskId,
+            userId = UserId.fromString(command.userId),
             title = lowerCasedTitle,
             number = command.number,
             createdAt = clock.now()
@@ -48,6 +54,7 @@ internal class AddTaskUseCase @OptIn(ExperimentalTime::class) constructor(
 }
 
 data class AddTaskCommand(
+    val userId: String,
     val title: String,
     val number: Int,
 )

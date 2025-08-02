@@ -2,10 +2,11 @@ package com.github.braiso_22.giorno.tasks.repositories
 
 import com.github.braiso_22.giorno.tasks.entities.Task
 import com.github.braiso_22.giorno.tasks.entities.TaskId
+import com.github.braiso_22.giorno.tasks.entities.UserId
 
 interface TaskRepository {
     suspend fun addTask(task: Task): Task
-    suspend fun findByTitleAndNumber(title: String, number: Int): Task?
+    suspend fun findByTitleAndNumber(title: String, number: Int, userId: UserId): Task?
     suspend fun findById(id: TaskId): Task?
     suspend fun getAllTasks(): List<Task>
 }
@@ -18,8 +19,8 @@ internal class InMemoryTaskRepository : TaskRepository {
         return task
     }
 
-    override suspend fun findByTitleAndNumber(title: String, number: Int): Task? {
-        return tasks.values.find { it.title == title && it.number == number }
+    override suspend fun findByTitleAndNumber(title: String, number: Int, userId: UserId): Task? {
+        return tasks.values.find { it.title == title && it.number == number && it.userId == userId }
     }
 
     override suspend fun findById(id: TaskId): Task? {

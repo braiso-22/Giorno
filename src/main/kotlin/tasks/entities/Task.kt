@@ -6,6 +6,7 @@ import kotlin.time.Instant
 @ConsistentCopyVisibility
 data class Task @OptIn(ExperimentalTime::class) private constructor(
     val id: TaskId,
+    val userId: UserId,
     val number: Int,
     val title: String,
     val createdAt: Instant,
@@ -15,6 +16,7 @@ data class Task @OptIn(ExperimentalTime::class) private constructor(
         @OptIn(ExperimentalTime::class)
         fun create(
             id: TaskId = TaskId.generate(),
+            userId: UserId,
             title: String,
             number: Int,
             createdAt: Instant
@@ -24,7 +26,7 @@ data class Task @OptIn(ExperimentalTime::class) private constructor(
             require(number >= 0) { "Task number must be non-negative" }
             require(title.isNotBlank()) { "Task title cannot be blank" }
 
-            return Task(id, number, canonicalTitle, createdAt)
+            return Task(id, userId, number, canonicalTitle, createdAt)
         }
     }
 }
