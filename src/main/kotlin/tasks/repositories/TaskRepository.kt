@@ -10,6 +10,7 @@ interface TaskRepository {
     suspend fun findById(id: TaskId): Task?
     suspend fun getAllTasks(): List<Task>
     suspend fun getTasksByUserId(userId: UserId): List<Task>
+    suspend fun deleteTask(id: TaskId): Boolean
 }
 
 internal class InMemoryTaskRepository : TaskRepository {
@@ -34,5 +35,9 @@ internal class InMemoryTaskRepository : TaskRepository {
 
     override suspend fun getTasksByUserId(userId: UserId): List<Task> {
         return tasks.values.filter { it.userId == userId }
+    }
+
+    override suspend fun deleteTask(id: TaskId): Boolean {
+        return tasks.remove(id.toString()) != null
     }
 }
